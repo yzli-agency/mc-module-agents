@@ -1,0 +1,63 @@
+{
+  "$schema": "https://mission-control.yzli.io/schemas/manifest-v1.json",
+
+  "id": "yzli/agents",
+  "name": "Agents",
+  "version": "1.0.0",
+  "description": "Agent management — roles, spawn, sessions, hierarchical tree view.",
+
+  "author": {
+    "name": "Yzli Studio",
+    "email": "dev@yzli.io",
+    "url": "https://yzli.io"
+  },
+
+  "license": "MIT",
+  "repository": "git@github.com:yzli-agency/mc-module-agents.git",
+
+  "runtime": {
+    "python": ">=3.11",
+    "mission_control": ">=2.0.0"
+  },
+
+  "dependencies": {
+    "yzli/clients": ">=1.0.0"
+  },
+
+  "visibility": "team",
+
+  "entrypoints": {
+    "api": "backend.routes:router"
+  },
+
+  "hooks": {
+    "activate": "backend.lifecycle:on_activate",
+    "deactivate": "backend.lifecycle:on_deactivate"
+  },
+
+  "migrations": {
+    "enabled": true,
+    "path": "migrations/"
+  },
+
+  "nav_item": {
+    "label": "Agents",
+    "icon": "ph-robot",
+    "view_id": "agents",
+    "sort_order": 5
+  },
+
+  "db": {
+    "tables": ["agent_roles", "agent_logs", "agent_messages"]
+  },
+
+  "permissions": [
+    "agents.read",
+    "agents.spawn",
+    "agents.admin"
+  ],
+
+  "tags": ["core", "agents", "orchestration"],
+
+  "keywords": ["agents", "roles", "sessions", "orchestration"]
+}
